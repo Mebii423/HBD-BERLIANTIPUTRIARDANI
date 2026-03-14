@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Card</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:linear-gradient(135deg,#1b1b22,#2c1c27);
+
+color:white;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow-x:hidden;
+
+}
+
+/* INTRO */
+
+.intro{
+text-align:center;
+}
+
+button{
+
+padding:12px 24px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ff6fa5;
+
+color:white;
+
+cursor:pointer;
+
+font-size:15px;
+
+margin:8px;
+
+box-shadow:0 8px 20px rgba(255,111,165,0.4);
+
+transition:0.3s;
+
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* SLIDES */
+
+.slide{
+
+position:absolute;
+
+opacity:0;
+
+transform:translateY(30px);
+
+pointer-events:none;
+
+transition:0.6s;
+
+width:90%;
+
+display:flex;
+justify-content:center;
+
+}
+
+.slide.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+pointer-events:auto;
+
+}
+
+/* CARD */
+
+.card{
+
+background:#141418;
+
+padding:50px;
+
+border-radius:16px;
+
+max-width:420px;
+
+text-align:center;
+
+box-shadow:
+0 15px 50px rgba(0,0,0,0.7),
+0 0 25px rgba(255,111,165,0.3);
+
+}
+
+.title{
+
+font-family:'Pacifico',cursive;
+
+font-size:38px;
+
+color:#ff8ab6;
+
+margin-bottom:10px;
+
+}
+
+.name{
+
+font-size:26px;
+
+margin-bottom:20px;
+
+color:#ffc1d6;
+
+}
+
+.message{
+
+font-size:15px;
+
+line-height:1.7;
+
+opacity:.9;
+
+}
+
+.nav{
+margin-top:25px;
+}
+
+/* GALLERY */
+
+.gallery-section{
+
+max-width:1000px;
+
+width:100%;
+
+}
+
+.gallery-title{
+
+text-align:center;
+
+font-family:'Pacifico',cursive;
+
+font-size:30px;
+
+margin-bottom:25px;
+
+color:#ff8ab6;
+
+}
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+gap:14px;
+
+}
+
+.photo{
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:14px;
+
+aspect-ratio:1/1;
+
+background:#222;
+
+}
+
+.photo img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+transition:0.4s;
+
+}
+
+.photo:hover img{
+
+transform:scale(1.08);
+
+}
+
+/* HEARTS */
+
+.heart{
+
+position:absolute;
+
+color:#ff6fa5;
+
+font-size:14px;
+
+animation:float 6s linear infinite;
+
+}
+
+@keyframes float{
+
+from{
+transform:translateY(0);
+opacity:.8;
+}
+
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* MUSIC BUTTON */
+
+.music-control{
+
+position:fixed;
+
+bottom:20px;
+right:20px;
+
+width:50px;
+height:50px;
+
+border-radius:50%;
+
+background:#ff6fa5;
+
+color:white;
+
+font-size:20px;
+
+border:none;
+
+cursor:pointer;
+
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.card{
+padding:40px 25px;
+}
+
+.title{
+font-size:32px;
+}
+
+.gallery{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+<button onclick="start()">Open Birthday Card 🎁</button>
+</div>
+
+
+<!-- SLIDE 1 -->
+
+<div class="slide" id="slide1">
+
+<div class="card">
+
+<div class="title">Happy Birthday</div>
+
+<div class="name">Sayang</div>
+
+<p class="message">
+I hope your birthday is filled with happiness,
+beautiful memories,
+and people who truly care about you.
+</p>
+
+<div class="nav">
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- SLIDE 2 -->
+
+<div class="slide" id="slide2">
+
+<div class="gallery-section">
+
+<div class="gallery-title">Our Memories</div>
+
+<div class="gallery">
+
+<div class="photo"><img src="pict/WhatsApp Image 2026-03-13 at 07.59.30.jpeg"></div>
+<div class="photo"><img src="pict/IMG_0145.JPG"></div>
+<div class="photo"><img src="pict/IMG_0209.PNG"></div>
+<div class="photo"><img src="pict/IMG_0399.jpg"></div>
+<div class="photo"><img src="pict/IMG_0637.JPG"></div>
+<div class="photo"><img src="pict/IMG_0752.jpg"></div>
+<div class="photo"><img src="pict/IMG_5796.JPG"></div>
+<div class="photo"><img src="pict/IMG_9974.JPG"></div>
+
+</div>
+
+<div class="nav">
+
+<button onclick="prevSlide()">⬅ Previous</button>
+<button onclick="nextSlide()">Next ➜</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- SLIDE 3 -->
+
+<div class="slide" id="slide3">
+
+<div class="card">
+
+<div class="title">For You 💗</div>
+
+<p class="message">
+Thank you for being someone special in my life.
+I wish you happiness, success,
+and dreams that come true this year.
+</p>
+
+<div class="nav">
+<button onclick="prevSlide()">⬅ Previous</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="music" preload="auto" loop>
+<source src="music/Perunggu - Aku Ada Untukmu Official Lyric Video.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" onclick="toggleMusic()">🎵</button>
+
+
+<script>
+
+let currentSlide=1
+let playing=false
+
+function start(){
+
+document.querySelector(".intro").style.display="none"
+
+showSlide(1)
+
+createHearts()
+
+}
+
+function showSlide(n){
+
+document.querySelectorAll(".slide").forEach(s=>{
+s.classList.remove("show")
+})
+
+document.getElementById("slide"+n).classList.add("show")
+
+currentSlide=n
+
+}
+
+function nextSlide(){
+
+if(currentSlide<3){
+showSlide(currentSlide+1)
+}
+
+}
+
+function prevSlide(){
+
+if(currentSlide>1){
+showSlide(currentSlide-1)
+}
+
+}
+
+function toggleMusic(){
+
+let music=document.getElementById("music")
+
+if(!playing){
+
+music.play()
+.then(()=>{
+playing=true
+})
+.catch(err=>{
+console.log(err)
+})
+
+}else{
+
+music.pause()
+playing=false
+
+}
+
+}
+
+function createHearts(){
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.top=Math.random()*100+"vh"
+
+heart.style.animationDuration=(4+Math.random()*4)+"s"
+
+document.body.appendChild(heart)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
